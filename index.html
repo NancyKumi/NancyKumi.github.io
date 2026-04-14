@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nancy D. Kumi — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:      #1a1a1a;
+      --muted:    #5a5a5a;
+      --light:    #f5f2ee;
+      --accent:   #b5813a;
+      --rule:     #ddd8d0;
+      --white:    #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      background: var(--light);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: var(--white);
+      border-bottom: 1px solid var(--rule);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw;
+      height: 56px;
+    }
+    nav .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem; font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    nav ul { list-style: none; display: flex; gap: 2rem; }
+    nav ul a {
+      font-size: 0.78rem; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      text-decoration: none; color: var(--muted);
+      transition: color 0.2s;
+    }
+    nav ul a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 80px 10vw 60px;
+      background: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: 'NDK';
+      position: absolute; right: 5vw; bottom: -2rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(8rem, 22vw, 22rem);
+      font-weight: 600; color: var(--light);
+      line-height: 1; pointer-events: none; user-select: none;
+    }
+    .hero-eyebrow {
+      font-size: 0.75rem; font-weight: 500;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1.2rem;
+    }
+    #hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 7vw, 6rem);
+      font-weight: 600; line-height: 1.05;
+      color: var(--ink); margin-bottom: 1.6rem;
+    }
+    #hero h1 em { font-style: italic; color: var(--accent); }
+    .hero-sub {
+      font-size: 1rem; color: var(--muted);
+      max-width: 480px; margin-bottom: 2.4rem;
+    }
+    .hero-links { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 0.6rem 1.6rem;
+      font-size: 0.78rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      text-decoration: none; border-radius: 2px;
+      transition: all 0.2s;
+    }
+    .btn-primary {
+      background: var(--ink); color: var(--white);
+    }
+    .btn-primary:hover { background: var(--accent); }
+    .btn-outline {
+      border: 1px solid var(--ink); color: var(--ink);
+    }
+    .btn-outline:hover { background: var(--ink); color: var(--white); }
+
+    /* ── SECTIONS ── */
+    section { padding: 80px 10vw; }
+    section:nth-child(even) { background: var(--white); }
+
+    .section-label {
+      font-size: 0.7rem; font-weight: 500;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 600; color: var(--ink);
+      margin-bottom: 2.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 3rem; align-items: start;
+    }
+    .about-text p { color: var(--muted); margin-bottom: 1rem; }
+    .about-stats { display: flex; flex-direction: column; gap: 1.2rem; }
+    .stat-item {
+      padding: 1.2rem 1.4rem;
+      border-left: 3px solid var(--accent);
+      background: var(--light);
+    }
+    .stat-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem; font-weight: 600; color: var(--ink);
+    }
+    .stat-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.05em; }
+
+    /* ── EDUCATION ── */
+    .edu-list { display: flex; flex-direction: column; gap: 1.8rem; }
+    .edu-card {
+      display: grid; grid-template-columns: auto 1fr;
+      gap: 1.4rem; padding: 1.6rem;
+      background: var(--light); border-radius: 2px;
+    }
+    .edu-year {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.85rem; color: var(--accent);
+      font-weight: 600; white-space: nowrap;
+      padding-top: 2px;
+    }
+    .edu-body h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem; font-weight: 600;
+      color: var(--ink); margin-bottom: 0.25rem;
+    }
+    .edu-body .institution { font-size: 0.85rem; color: var(--muted); }
+    .edu-body .degree { font-size: 0.9rem; color: var(--ink); margin-top: 0.4rem; }
+
+    /* ── EXPERIENCE ── */
+    .exp-list { display: flex; flex-direction: column; gap: 2.5rem; }
+    .exp-entry { position: relative; padding-left: 1.4rem; }
+    .exp-entry::before {
+      content: ''; position: absolute; left: 0; top: 8px;
+      width: 3px; height: calc(100% - 8px);
+      background: var(--rule);
+    }
+    .exp-entry::after {
+      content: ''; position: absolute; left: -4px; top: 7px;
+      width: 11px; height: 11px; border-radius: 50%;
+      background: var(--accent);
+    }
+    .exp-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem; margin-bottom: 0.3rem; }
+    .exp-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; font-weight: 600; color: var(--ink);
+    }
+    .exp-date { font-size: 0.78rem; color: var(--accent); font-weight: 500; }
+    .exp-org { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.8rem; }
+    .exp-list-items { list-style: none; padding: 0; }
+    .exp-list-items li {
+      font-size: 0.9rem; color: var(--muted);
+      padding: 0.2rem 0 0.2rem 1rem;
+      position: relative;
+    }
+    .exp-list-items li::before {
+      content: '—'; position: absolute; left: 0;
+      color: var(--accent);
+    }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+    .skill-tag {
+      padding: 0.65rem 1rem;
+      background: var(--white); border: 1px solid var(--rule);
+      font-size: 0.85rem; color: var(--ink);
+      border-radius: 2px; transition: border-color 0.2s, color 0.2s;
+    }
+    .skill-tag:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── CONTACT ── */
+    .contact-wrapper {
+      max-width: 600px;
+    }
+    .contact-wrapper p { color: var(--muted); margin-bottom: 2rem; }
+    .contact-items { display: flex; flex-direction: column; gap: 0.9rem; margin-bottom: 2rem; }
+    .contact-row {
+      display: flex; align-items: center; gap: 1rem;
+      font-size: 0.9rem;
+    }
+    .contact-row .label {
+      width: 90px; font-size: 0.7rem;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--accent); font-weight: 500;
+    }
+    .contact-row a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); }
+    .contact-row a:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink); color: #888;
+      text-align: center; padding: 1.6rem;
+      font-size: 0.75rem; letter-spacing: 0.06em;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 720px) {
+      nav ul { gap: 1.2rem; }
+      .about-grid { grid-template-columns: 1fr; }
+      .edu-card { grid-template-columns: 1fr; gap: 0.5rem; }
+      #hero { padding: 80px 6vw 60px; }
+      section { padding: 60px 6vw; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#hero" class="logo">Nancy D. Kumi</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <p class="hero-eyebrow">MBA · MSc Computer Technology</p>
+    <h1>Nancy D.<br><em>Kumi</em></h1>
+    <p class="hero-sub">
+      Graduate student, operations specialist, and international scholar
+      bridging technology, administration, and cross-cultural engagement.
+    </p>
+    <div class="hero-links">
+      <a href="#experience" class="btn btn-primary">View Experience</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <p class="section-label">01 — About Me</p>
+    <h2 class="section-title">Who I Am</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          I'm a dual-graduate student at Eastern Illinois University pursuing an MBA in Applied Management
+          and an MSc in Computer Technology. My background spans operations support, educational technology,
+          and international student services.
+        </p>
+        <p>
+          I thrive in environments where technical knowledge meets human interaction — whether that's
+          delivering technology tutorials, managing digital records, or supporting cross-cultural
+          community programs.
+        </p>
+        <p>
+          Originally from Ghana and fluent in Mandarin Chinese, I bring a global perspective and
+          a commitment to inclusive, effective communication.
+        </p>
+      </div>
+      <div class="about-stats">
+        <div class="stat-item">
+          <div class="stat-value">3+</div>
+          <div class="stat-label">Years of international professional experience</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">2</div>
+          <div class="stat-label">Graduate degrees in progress (Dec 2026)</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">3</div>
+          <div class="stat-label">Countries — Ghana, China, USA</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <p class="section-label">02 — Education</p>
+    <h2 class="section-title">Academic Background</h2>
+    <div class="edu-list">
+      <div class="edu-card">
+        <div class="edu-year">2026 ↗</div>
+        <div class="edu-body">
+          <h3>Eastern Illinois University</h3>
+          <p class="institution">Charleston, Illinois, USA</p>
+          <p class="degree">Master of Business Administration (Applied Management)</p>
+          <p class="degree">Master of Science in Computer Technology</p>
+          <p class="institution" style="margin-top:0.4rem;">Expected Graduation: December 2026</p>
+        </div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">Prior</div>
+        <div class="edu-body">
+          <h3>Beijing Foreign Studies University</h3>
+          <p class="institution">Beijing, China</p>
+          <p class="degree">Bachelor of Management — International Business</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <p class="section-label">03 — Experience</p>
+    <h2 class="section-title">Work &amp; Leadership</h2>
+    <div class="exp-list">
+
+      <div class="exp-entry">
+        <div class="exp-header">
+          <span class="exp-title">Graduate Assistant</span>
+          <span class="exp-date">Jan 2025 – Present</span>
+        </div>
+        <p class="exp-org">Eastern Illinois University — Office of International Students &amp; Scholars, Charleston, IL</p>
+        <ul class="exp-list-items">
+          <li>Supported onboarding programs and orientation sessions for diverse student groups</li>
+          <li>Developed and delivered instructional content, including technology-based tutorials and videos</li>
+          <li>Provided basic troubleshooting support for online systems and documentation processes</li>
+          <li>Maintained accurate digital records and supported data management tasks</li>
+          <li>Assisted with administrative workflows in a fast-paced, team-oriented environment</li>
+        </ul>
+      </div>
+
+      <div class="exp-entry">
+        <div class="exp-header">
+          <span class="exp-title">Member &amp; Former Founding Executive</span>
+          <span class="exp-date">Oct 2024 – Present</span>
+        </div>
+        <p class="exp-org">National Society of Leadership and Success</p>
+        <ul class="exp-list-items">
+          <li>Supported chapter operations, communication, and coordination as part of the founding executive team</li>
+          <li>Assisted in planning leadership and professional development activities</li>
+          <li>Contributed to member engagement and organizational initiatives</li>
+        </ul>
+      </div>
+
+      <div class="exp-entry">
+        <div class="exp-header">
+          <span class="exp-title">ESL Tutor</span>
+          <span class="exp-date">Jun 2022 – Apr 2024</span>
+        </div>
+        <p class="exp-org">Iread Picture Pavilion, Beijing, China</p>
+        <ul class="exp-list-items">
+          <li>Delivered structured lessons to students with diverse learning needs</li>
+          <li>Adapted teaching approaches to different age groups and learning styles</li>
+          <li>Communicated student progress with parents and supported development</li>
+        </ul>
+      </div>
+
+      <div class="exp-entry">
+        <div class="exp-header">
+          <span class="exp-title">International Student Ambassador</span>
+          <span class="exp-date">Mar 2021 – Mar 2022</span>
+        </div>
+        <p class="exp-org">Beijing Foreign Studies University, Beijing, China</p>
+        <ul class="exp-list-items">
+          <li>Supported orientation and transition programs for new international students</li>
+          <li>Communicated campus resources and academic information</li>
+          <li>Created promotional and informational video content</li>
+          <li>Assisted with cross-cultural engagement initiatives</li>
+        </ul>
+      </div>
+
+      <div class="exp-entry">
+        <div class="exp-header">
+          <span class="exp-title">Additional Experience</span>
+          <span class="exp-date">Prior roles</span>
+        </div>
+        <p class="exp-org">Various organizations</p>
+        <ul class="exp-list-items">
+          <li>Business Advisor &amp; Marketer — Beijing Anye Beauty Salon Technology Co., Ltd.</li>
+          <li>Branch Customer Service Intern — GCB Bank</li>
+          <li>Budget &amp; Operations Intern — Kumasi Metropolitan Assembly</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <p class="section-label">04 — Skills</p>
+    <h2 class="section-title">Technical &amp; Leadership Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-tag">STEM &amp; Technology Instruction Support</div>
+      <div class="skill-tag">Basic Programming (HTML &amp; JavaScript)</div>
+      <div class="skill-tag">Educational Technology Tools</div>
+      <div class="skill-tag">Computer Hardware &amp; Software Troubleshooting</div>
+      <div class="skill-tag">Curriculum Support &amp; Instructional Delivery</div>
+      <div class="skill-tag">Classroom &amp; Group Facilitation</div>
+      <div class="skill-tag">Inventory &amp; Organizational Management</div>
+      <div class="skill-tag">Cross-Cultural Communication</div>
+      <div class="skill-tag">Public Speaking &amp; Student Engagement</div>
+      <div class="skill-tag">Microsoft Office Suite</div>
+      <div class="skill-tag">Data Management (Excel)</div>
+      <div class="skill-tag">Mandarin Chinese (Intermediate)</div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <p class="section-label">05 — Contact</p>
+    <h2 class="section-title">Get in Touch</h2>
+    <div class="contact-wrapper">
+      <p>I'm open to opportunities in operations, educational technology, and international program coordination. Feel free to reach out.</p>
+      <div class="contact-items">
+        <div class="contact-row">
+          <span class="label">Phone</span>
+          <span>(618) 203-4145</span>
+        </div>
+        <div class="contact-row">
+          <span class="label">Email</span>
+          <a href="mailto:nkumi@eiu.edu">nkumi@eiu.edu</a>
+        </div>
+        <div class="contact-row">
+          <span class="label">LinkedIn</span>
+          <a href="https://www.linkedin.com/in/nancy-kumi-duah/" target="_blank" rel="noopener">Nancy Kumi Duah</a>
+        </div>
+      </div>
+      <a href="mailto:nkumi@eiu.edu" class="btn btn-primary">Send an Email</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 Nancy D. Kumi, MBA, MSc &nbsp;·&nbsp; Built with care</p>
+  </footer>
+
+</body>
+</html>
